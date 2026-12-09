@@ -134,6 +134,6 @@ This repository is licensed under the GNU General Public License v3.0 (GPL-3.0);
 
 If you use these datasets in your work, please cite:
 
-> [Citation placeholder - add full bibliographic reference when published (journal, volume, pages, year, DOI).]
+> <AUTHORS: full bibliographic reference when published (journal, volume, pages, year, DOI)>
 
-This work was supported by the National Science Foundation National Synthesis Center for the Emergence of Molecular and Cellular Sciences (NCEMS, DBI-2335029).
+This work was supported by the National Science Foundation (NSF) through the NSF National Synthesis Center for Emergence in the Molecular and Cellular Sciences (NCEMS) under Grant NSF MCB-2335029.
