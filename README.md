@@ -126,6 +126,10 @@ Quyen V. Vu<sup>1</sup>, Ian Sitarik<sup>2,3</sup>, Daniel A. Nissley<sup>2,3</s
 
 *Maintainer (code/data): [qzv5006@psu.edu](mailto:qzv5006@psu.edu) or [vuqv.phys@gmail.com*](mailto:vuqv.phys@gmail.com)
 
+## License
+
+This repository is licensed under the GNU General Public License v3.0 (GPL-3.0); see the [LICENSE](LICENSE) file for the full terms.
+
 ## How to cite
 
 If you use these datasets in your work, please cite:
