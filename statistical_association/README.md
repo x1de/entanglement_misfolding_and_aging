@@ -25,7 +25,7 @@ Primary datasets and preprocessing resources are in `data/`.
 
 Which data in `data/` are raw and which are derived, and how the derived tables were generated. The two published input datasets for the association analyses are linked from the top-level README's "Data overview": a LiP-MS dataset (Molecular Cell) and an entanglement dataset (JMB).
 
-At this commit no script or notebook in the repository generates `data/SC_Ent.pkl` or the five tables in `data/protein_abundances/`: a repository-wide search for `to_pickle`, `to_csv` and `to_excel` matches only `cg_sims/scripts/GQ.py` (writes per-trajectory G/Q CSVs and `EntInfo.pkl` outputs), the two `chirality` analysis notebooks (match-profile CSVs) and a commented-out `df.to_pickle` line in notebook 2 — no code writes the `data/` tables. If the script that produced a table below still exists, add it to the repository and name it in that table's section.
+At this commit no script or notebook in the repository generates `data/SC_Ent.pkl` or the five pickle tables in `data/protein_abundances/`: a repository-wide search for `to_pickle`, `to_csv` and `to_excel` matches `cg_sims/scripts/GQ.py` (writes per-trajectory G/Q CSVs and `EntInfo.pkl` outputs), the two `chirality` analysis notebooks (match-profile CSVs), a commented-out `df.to_pickle` line in notebook 2 and `statistical_association/data/export_open_formats.py` (reads each of those six tables and exports it as a CSV copy with the same stem next to the pickle, `SC_Ent.pkl` -> `SC_Ent.csv`) — no code writes the pickle tables in `data/` themselves. If the script that produced a table below still exists, add it to the repository and name it in that table's section.
 
 ### `data/SC_Ent.pkl` (derived)
 
