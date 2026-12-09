@@ -45,6 +45,11 @@ This project uses two primary input datasets for the association analyses.
 | LiP-MS data       | [Molecular Cell dataset](https://linkinghub.elsevier.com/retrieve/pii/S1097276523006512)          |
 | Entanglement data |  [JMB dataset](https://www.sciencedirect.com/science/article/abs/pii/S0022283624000251?via%3Dihub) |
 
+### Terms of use for the upstream data
+
+- LiP-MS data (Molecular Cell dataset): <AUTHORS: the terms or constraints on using this dataset, or "none apply">
+- Entanglement data (JMB dataset): <AUTHORS: the terms or constraints on using this dataset, or "none apply">
+
 
 ### Processed data (used in notebooks)
 
@@ -113,6 +118,11 @@ Main figures and Tables (results) are generated using following notebooks:
 
 Statistical association analyses run on modest hardware (for example, a laptop with 8 GB RAM and 1 CPU core). CG simulations can run on CPU only and benefit from optional GPU acceleration.
 
+## Troubleshooting and known issues
+
+- `statistical_association/notebook/1_1_SC_Ent_Residue_level.ipynb` prints pandas' `SettingWithCopyWarning` ("A value is trying to be set on a copy of a slice from a DataFrame") in the cell that adds the `length_z` column to `df`, which is a filtered slice of the full table (`df = df_all[df_all['entangled']==1]`). The warning is harmless for this notebook's results: the cell's stored output shows `df` carrying the new `length_z` column after the assignment, the residue-level table `df_residue_level` built from `df` in the two cells that follow holds the same `length_z` values and is the table the logistic regression fits on, and `df_all` is not referenced again after the filter, so no downstream step depends on whether the assignment reached it.
+- `statistical_association/notebook/2_Association_structural_change_abundance_increase.ipynb` prints `RuntimeWarning: divide by zero encountered in log2` in the cell that computes `df['log2FC'] = np.log2(df['FC_norm'])`: `log2` is applied to zero values of `FC_norm`, for which it is undefined and NumPy returns `-inf`, and the `log2FC` column feeds the volcano plot (`plot_panel_a_volcano(df)`). <AUTHORS: check which entries hit the zero and whether the resulting log2 fold changes and the volcano plot are affected, and state here that the warning is harmless or what it changes>
+
 ## Authors
 
 Quyen V. Vu<sup>1</sup>, Ian Sitarik<sup>2,3</sup>, Daniel A. Nissley<sup>2,3</sup>, and Edward P. O'Brien<sup>1,2,3,4</sup>*
@@ -126,10 +136,14 @@ Quyen V. Vu<sup>1</sup>, Ian Sitarik<sup>2,3</sup>, Daniel A. Nissley<sup>2,3</s
 
 *Maintainer (code/data): [qzv5006@psu.edu](mailto:qzv5006@psu.edu) or [vuqv.phys@gmail.com*](mailto:vuqv.phys@gmail.com)
 
+## License
+
+This repository is licensed under the GNU General Public License v3.0 (GPL-3.0); see the [LICENSE](LICENSE) file for the full terms.
+
 ## How to cite
 
 If you use these datasets in your work, please cite:
 
-> [Citation placeholder - add full bibliographic reference when published (journal, volume, pages, year, DOI).]
+> <AUTHORS: full bibliographic reference when published (journal, volume, pages, year, DOI)>
 
-This work was supported by the National Science Foundation National Synthesis Center for the Emergence of Molecular and Cellular Sciences (NCEMS, DBI-2335029).
+This work was supported by the National Science Foundation (NSF) through the NSF National Synthesis Center for Emergence in the Molecular and Cellular Sciences (NCEMS) under Grant NSF MCB-2335029.

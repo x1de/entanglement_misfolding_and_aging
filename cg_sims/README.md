@@ -114,4 +114,23 @@ Submits extended CG MD jobs (`job_cg_ext.sh`), where each job runs `single_run.p
 | 8 (optional) | `8_copy_sim_set_ext.sh`       | Copy extended-simulation scripts        |
 | 9 (optional) | `9_submit_set_of_jobs_ext.sh` | Submit extended MD jobs                 |
 
+## Data provenance
+
+- **All-atom structures.** The all-atom structures are the `<UniProt>_clean.pdb` files in
+  each protein folder's `template/setup/` (48 files: 24 under `sc_ent/`, 24 under
+  `nsc_nent/`). `<AUTHORS: where these structures came from (database), how they were
+  selected and cleaned, and how the sc_ent / nsc_nent categories were assigned>`
+- **CG Go-model build.** The CHARMM/XPLOR PSF, TOP, COR and PRM files in each protein
+  folder's `template/setup/` and its `create_model/` subfolder are derived from that
+  protein's `<UniProt>_clean.pdb` by a CG Go-model build: each setup keeps the build log
+  `template/setup/create_model/go_model.log` (banner "Build CG Protein Model: Python
+  version"; configuration e.g. "pdbfile = ../../../P0CX28_clean.pdb", "potential_name =
+  bt", "domain_file = domain_def.dat"; steps "Create psf", "Create cor", "Create top",
+  "Create prm"). Each `template/setup/` also keeps the OpenMM ForceField XML
+  `<UniProt>_clean_nscal1_fnn1_go_bt.xml`, which the control files set as the simulation's
+  `prmfile` and `single_run.py` loads with OpenMM's `ForceField`; no XML is kept in
+  `create_model/`. The build tool itself is not in this repository. `<AUTHORS: the name
+  and version of the build tool; add its source under cg_sims/scripts/ if it can be
+  shared, otherwise state how to obtain it>`
+
 
