@@ -45,6 +45,11 @@ This project uses two primary input datasets for the association analyses.
 | LiP-MS data       | [Molecular Cell dataset](https://linkinghub.elsevier.com/retrieve/pii/S1097276523006512)          |
 | Entanglement data |  [JMB dataset](https://www.sciencedirect.com/science/article/abs/pii/S0022283624000251?via%3Dihub) |
 
+### Terms of use for the upstream data
+
+- LiP-MS data (Molecular Cell dataset): <AUTHORS: the terms or constraints on using this dataset, or "none apply">
+- Entanglement data (JMB dataset): <AUTHORS: the terms or constraints on using this dataset, or "none apply">
+
 
 ### Processed data (used in notebooks)
 
